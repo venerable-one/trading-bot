@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper-trading bot: live test (no real money)</title>
+<meta name="description" content="A trading bot running on paper with simulated money, measured honestly against buy-and-hold.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #6b6a66;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --series-1: #2a78d6; --series-2: #eb6834; --good: #006300; --bad: #d03b3b;
+  --banner-bg: #0b0b0b; --banner-ink: #fcfcfb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --series-1: #3987e5; --series-2: #d95926; --good: #0ca30c; --bad: #e66767;
+    --banner-bg: #f0efec; --banner-ink: #0b0b0b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.banner { background: var(--banner-bg); color: var(--banner-ink); text-align: center;
+  font-weight: 600; letter-spacing: 0.04em; padding: 8px 16px; font-size: 14px; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 4px; }
+h2 { font-size: 20px; margin: 40px 0 8px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.sub { color: var(--ink-2); margin: 0 0 24px; }
+a { color: inherit; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.hero { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; }
+.hero .label, .tile .label { color: var(--ink-2); font-size: 14px; }
+.hero .value { font-size: 48px; font-weight: 600; line-height: 1.1; }
+.hero .compare { font-size: 24px; font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+.tile .value { font-size: 22px; font-weight: 600; }
+.up { color: var(--good); } .down { color: var(--bad); } .flat { color: var(--ink-2); }
+.key { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 6px; }
+.key.s1 { background: var(--series-1); } .key.s2 { background: var(--series-2); }
+.chart { height: 320px; }
+.empty { color: var(--ink-2); padding: 40px 0; text-align: center; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.action { font-weight: 600; }
+details { margin-top: 12px; } summary { cursor: pointer; color: var(--ink-2); }
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.muted { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="banner">PAPER TRADING &middot; SIMULATED MONEY &middot; NO REAL ORDERS</div>
+<main>
+<h1>Trading bot: live paper test</h1>
+<p class="sub">sma_cross(fast=20, slow=50) on BTC/USDT, 1h candles. Started 2026-11-27 21:41 UTC with 10,000.00 of simulated cash.
+Last updated 2026-11-27 21:41 UTC.</p>
+
+<section class="card" aria-label="Headline numbers">
+  <div class="hero">
+    <div><div class="label"><span class="key s1"></span>Paper account</div>
+      <div class="value">9,985.02</div>
+      <div class="down">−0.15% since start</div></div>
+    <div><div class="label"><span class="key s2"></span>Buy-and-hold, same start</div>
+      <div class="compare">9,985.02</div>
+      <div class="down">−0.15%</div></div>
+  </div>
+</section>
+<div class="tiles">
+  <div class="card tile"><div class="label">Ahead of buy-and-hold by</div><div class="value flat">0.00 pts</div></div>
+  <div class="card tile"><div class="label">Worst drawdown</div><div class="value">−0.1%</div></div>
+  <div class="card tile"><div class="label">Trades closed</div><div class="value">0</div></div>
+  <div class="card tile"><div class="label">Fees + slippage paid</div><div class="value">14.98</div></div>
+  <div class="card tile"><div class="label">Now</div><div class="value">Holding</div></div>
+</div>
+
+<h2>Equity vs buy-and-hold</h2>
+<p class="muted">Account value after each hourly step, at the latest price. Hover for exact values.</p>
+<div class="card"><div id="equity-chart" class="chart" role="img" aria-label="Line chart of the paper account and buy-and-hold over time"></div></div>
+
+<h2>Drawdown</h2>
+<p class="muted">How far each line sits below its own best value so far.</p>
+<div class="card"><div id="drawdown-chart" class="chart" role="img" aria-label="Line chart of drawdown for the paper account and buy-and-hold"></div></div>
+<details><summary>Show the chart data as a table</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Candle</th><th class="num">Price</th><th class="num">Paper account</th><th class="num">Buy-and-hold</th><th>Position</th></tr></thead>
+<tbody><tr><td>2026-11-27 20:00 UTC</td><td class="num">59,859.90</td><td class="num">9,985.02</td><td class="num">9,985.02</td><td>holding</td></tr></tbody></table></div></details>
+
+<h2>Does the live simulation match the backtest?</h2>
+<p>The same strategy, run through the backtester over exactly the hours the paper trader has run.
+They should land close together, not identical: the paper trader fills at the live price a few minutes
+after each candle closes, the backtester at the next candle's open. Both are valued as if everything
+were sold now, after costs.</p>
+<div class="card table-wrap"><p class="empty">Available once the paper trader has run for at least two hours.</p></div>
+
+<h2>Trades</h2>
+<div class="card table-wrap"><p class="empty">No completed trades yet.</p></div>
+
+<h2>Recent decisions</h2>
+<p class="muted">Every run is logged with its reason, including the runs where it did nothing.</p>
+<div class="card table-wrap"><table>
+<thead><tr><th>Run (UTC)</th><th>Action</th><th>Reason</th></tr></thead>
+<tbody><tr><td>2026-11-27 21:41 UTC</td><td class="action">BUY</td><td>2026-11-27 20:00 candle: SMA20 60,930.28 is above SMA50 60,744.89 -&gt; wants to HOLD; bought 0.166806 at 59,889.83 (incl. slippage), fee 9.99</td></tr></tbody></table></div>
+
+<h2>How to read this honestly</h2>
+<p>This is a learning project. No real money is involved and no exchange account exists: the bot reads
+public prices and changes numbers in a file. Every simulated trade pays a 0.1% fee and 0.05% slippage
+each way.</p>
+<p>Before going live on paper, the strategies were tested on three years of history with a held-out
+final 30%. None showed a real edge over buy-and-hold after costs, and this strategy in particular
+lost money in that test. It runs here to test the machinery and to see how live results compare with
+the backtest, not because it's expected to win. The code, tests and full testing write-up are on <a href="https://github.com/venerable-one/trading-bot">GitHub</a>.</p>
+<p class="muted">Page built 2026-11-27 21:42 UTC. Data: Kraken public market data.</p>
+</main>
+<script type="application/json" id="report-data">{"times": ["2026-11-27T20:00:00+00:00"], "equity": [9985.02], "buy_hold": [9985.02], "equity_dd": [-0.001498], "buy_hold_dd": [-0.001498]}</script>
+<script src="https://cdn.plot.ly/plotly-basic-4.1.1.min.js" defer></script>
+<script>
+window.addEventListener("load", function () {
+  var data = JSON.parse(document.getElementById("report-data").textContent);
+  var root = document.documentElement;
+  function token(name) { return getComputedStyle(root).getPropertyValue(name).trim(); }
+  function fmt(v) { return v.toLocaleString("en-US", {maximumFractionDigits: 0}); }
+
+  function layout(yTitle, yFormat, annotations) {
+    return {
+      paper_bgcolor: token("--surface"), plot_bgcolor: token("--surface"),
+      font: {family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 12, color: token("--ink-2")},
+      margin: {l: 64, r: wide() ? 128 : 16, t: 8, b: 40},
+      hovermode: "x unified",
+      hoverlabel: {bgcolor: token("--surface"), bordercolor: token("--border"), font: {color: token("--ink")}},
+      legend: {orientation: "h", x: 0, y: 1.12, font: {color: token("--ink-2")}},
+      xaxis: {showgrid: false, linecolor: token("--axis"), tickcolor: token("--axis"),
+              showspikes: true, spikemode: "across", spikethickness: 1, spikecolor: token("--axis"), spikedash: "solid"},
+      yaxis: {title: {text: yTitle}, gridcolor: token("--grid"), zeroline: false, tickformat: yFormat,
+              linecolor: token("--axis")},
+      annotations: annotations
+    };
+  }
+
+  function line(name, x, y, color, hoverFormat) {
+    return {type: "scatter", mode: "lines", name: name, x: x, y: y,
+            line: {color: color, width: 2}, hovertemplate: name + ": %{y:" + hoverFormat + "}<extra></extra>"};
+  }
+
+  function wide() { return document.getElementById("equity-chart").clientWidth >= 520; }
+
+  function endLabels(x, series) {
+    // Direct labels just right of the plot, level with each line's last value. Skipped on
+    // narrow screens (the legend names the lines) and when the lines end too close together.
+    if (!wide()) return [];
+    var all = series[0].y.concat(series[1].y);
+    var span = Math.max.apply(null, all) - Math.min.apply(null, all) || 1;
+    var a = series[0].y[series[0].y.length - 1], b = series[1].y[series[1].y.length - 1];
+    if (Math.abs(a - b) / span < 0.08) return [];
+    return series.map(function (s) {
+      var v = s.y[s.y.length - 1];
+      return {xref: "paper", x: 1, y: v, xanchor: "left", xshift: 6, showarrow: false,
+              text: s.label + " " + s.format(v), font: {color: token("--ink-2"), size: 12}};
+    });
+  }
+
+  function draw() {
+    var x = data.times;
+    if (x.length < 2 || !window.Plotly) {
+      ["equity-chart", "drawdown-chart"].forEach(function (id) {
+        document.getElementById(id).innerHTML = '<div class="empty">The chart appears after the second hourly step.</div>';
+      });
+      return;
+    }
+    var s1 = token("--series-1"), s2 = token("--series-2"), config = {displayModeBar: false, responsive: true};
+    var equity = [
+      {y: data.equity, label: "Paper", format: fmt},
+      {y: data.buy_hold, label: "Buy-and-hold", format: fmt}
+    ];
+    Plotly.react("equity-chart", [
+      line("Paper account", x, data.equity, s1, ",.2f"),
+      line("Buy-and-hold", x, data.buy_hold, s2, ",.2f")
+    ], layout("Value", ",.0f", endLabels(x, equity)), config);
+
+    var pctFmt = function (v) { return (v * 100).toFixed(1) + "%"; };
+    var drawdown = [
+      {y: data.equity_dd, label: "Paper", format: pctFmt},
+      {y: data.buy_hold_dd, label: "Buy-and-hold", format: pctFmt}
+    ];
+    var ddLayout = layout("Below peak", ".0%", endLabels(x, drawdown));
+    ddLayout.yaxis.rangemode = "nonpositive";
+    Plotly.react("drawdown-chart", [
+      line("Paper account", x, data.equity_dd, s1, ".2%"),
+      line("Buy-and-hold", x, data.buy_hold_dd, s2, ".2%")
+    ], ddLayout, config);
+  }
+  draw();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  var resizeTimer;
+  window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(draw, 200); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "symbol": "BTC/USDT",
+  "timeframe": "1h",
+  "strategy": "sma_cross(fast=20, slow=50)",
+  "created_at": "2026-11-27T21:41:58+00:00",
+  "starting_cash": 10000,
+  "fee_rate": 0.001,
+  "slippage_rate": 0.0005,
+  "cash": 0.0,
+  "units": 0.16680645108443812,
+  "open_trade": {
+    "entry_time": "2026-11-27T21:41:58+00:00",
+    "entry_price": 59889.82995,
+    "units": 0.16680645108443812,
+    "cash_in": 10000.0,
+    "fee": 9.990009990009993
+  },
+  "benchmark_units": 0.16680645108443812,
+  "last_candle": "2026-11-27T20:00:00+00:00",
+  "fees_paid": 9.990009990009993,
+  "slippage_paid": 4.992508740634331,
+  "trades": [],
+  "equity": [
+    {
+      "candle": "2026-11-27T20:00:00+00:00",
+      "price": 59859.9,
+      "equity": 9985.017481269357,
+      "buy_hold": 9985.017481269357,
+      "position": 1
+    }
+  ],
+  "decisions": [
+    {
+      "run_at": "2026-11-27T21:41:58+00:00",
+      "candle": "2026-11-27T20:00:00+00:00",
+      "action": "BUY",
+      "reason": "2026-11-27 20:00 candle: SMA20 60,930.28 is above SMA50 60,744.89 -> wants to HOLD; bought 0.166806 at 59,889.83 (incl. slippage), fee 9.99",
+      "exchange": "kraken",
+      "missed_candles": 0,
+      "signal": 1,
+      "price": 59859.9
+    }
+  ]
+}
