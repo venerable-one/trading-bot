@@ -6,6 +6,8 @@ A learning project: I'm building my own trading bot from scratch to learn how al
 trading works, test strategies honestly (fees, slippage, no lookahead, compared against
 buy-and-hold), and run the best one on paper.
 
+**Live dashboard:** [bot.joshuahabakkuk.com](https://bot.joshuahabakkuk.com) (simulated money, updated every 2 hours).
+
 **Status:** Milestone 6 (dashboard + hourly run). Verdict so far: [no real edge found](reports/m4_verdict.md). See [PLAN.md](PLAN.md) for the full roadmap.
 
 ## Get market data
