@@ -2,9 +2,10 @@
 #
 # Every hour: run one paper step, rebuild the dashboard, and save both to the
 # `paper-data` branch (so `main` only ever holds code).
-# Every 2 hours: also publish the dashboard to Cloudflare Pages. That keeps us at
-# ~360 deploys a month, under the free plan's 500. Publishing only happens once the
-# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets exist.
+# Every 2 hours (and on manual runs): copy the dashboard to the `dashboard` branch.
+# Cloudflare Pages is connected to this repo and publishes that branch whenever it
+# changes, about 360 times a month, under the free plan's 500 builds. No Cloudflare
+# token is needed: Cloudflare pulls from GitHub.
 
 name: Paper trade
 
@@ -14,7 +15,7 @@ on:
   workflow_dispatch:       # "Run workflow" button for a manual run
 
 permissions:
-  contents: write          # to push to the paper-data branch
+  contents: write          # to push to the paper-data and dashboard branches
 
 concurrency:
   group: paper-trade       # never two runs at once
@@ -26,7 +27,6 @@ jobs:
     timeout-minutes: 15
     env:
       ACCOUNT: paper-data/account/paper_account.json
-      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
 
     steps:
       - name: Get the code (main)
@@ -37,6 +37,12 @@ jobs:
         with:
           ref: paper-data
           path: paper-data
+
+      - name: Get the published dashboard (dashboard branch)
+        uses: actions/checkout@v5
+        with:
+          ref: dashboard
+          path: dashboard
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -70,25 +76,24 @@ jobs:
         id: publish
         run: |
           hour=$(date -u +%H)
-          if [ "$HAS_CLOUDFLARE" = "true" ] && { [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((10#$hour % 2)) -eq 0 ]; }; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ $((10#$hour % 2)) -eq 0 ]; then
             echo "go=true" >> "$GITHUB_OUTPUT"
           else
             echo "go=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create the Cloudflare Pages project (first time only)
+      - name: Publish dashboard (Cloudflare Pages deploys the dashboard branch)
         if: steps.publish.outputs.go == 'true'
-        continue-on-error: true   # fails harmlessly once the project exists
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create trading-bot --production-branch=main
-
-      - name: Publish dashboard to Cloudflare Pages
-        if: steps.publish.outputs.go == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy paper-data/site --project-name=trading-bot --branch=main --commit-dirty=true
+        working-directory: dashboard
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r ../paper-data/site/. .
+          git config user.name "paper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Dashboard unchanged."
+            exit 0
+          fi
+          git commit -m "Publish dashboard $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push

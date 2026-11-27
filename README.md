@@ -89,31 +89,6 @@ prices through both and checks they agree).
 
 A GitHub Action (`.github/workflows/paper.yml`) runs every hour: one paper step, then a fresh
 dashboard, both saved to the `paper-data` branch so `main` only holds code. Every two hours it also
-publishes the dashboard to Cloudflare Pages (about 360 deploys a month, under the free plan's 500),
-once the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are set.
-
-## Setup (Windows, PowerShell)
-
-```powershell
-cd trading-bot
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m pytest
-```
-
-If PowerShell blocks the activate script, run this once:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-## Layout
-
-- `config.yaml`: symbols, timeframe, fees, slippage, starting cash
-- `bot/`: the bot's code (data, strategies, backtester, paper trader, report)
-- `tests/`: automated tests
-- `data/`, `state/`: local only, never committed
-- `reports/`: generated HTML/JSON reports
-
-_More to come: how it works, testing method, and honest results._
+copies the dashboard to the `dashboard` branch, which Cloudflare Pages is connected to and publishes
+(about 360 deploys a month, under the free plan's 500). No Cloudflare token is stored anywhere:
+Cloudflare pulls from GitHub.
