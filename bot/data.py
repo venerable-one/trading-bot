@@ -165,6 +165,24 @@ def load_candles(symbol: str, timeframe: str = "1h", exchange_name: str = "binan
     return candles[PRICE_COLUMNS + ["volume"]]
 
 
+def resample_candles(candles: pd.DataFrame, timeframe: str, source_timeframe: str = "1h") -> pd.DataFrame:
+    """Combine small candles into bigger ones, e.g. 24 x 1h -> 1 x 1d.
+
+    open = first open, high = highest high, low = lowest low, close = last close,
+    volume = total. Bins line up with UTC midnight. A bin with any candle missing
+    (including the unfinished one at the very end) is dropped, because a
+    half-built candle would hide part of the period.
+    """
+    if timeframe == source_timeframe:
+        return candles
+    size = pd.Timedelta(milliseconds=timeframe_ms(timeframe))
+    needed = size // pd.Timedelta(milliseconds=timeframe_ms(source_timeframe))
+    bins = candles.resample(size, label="left", closed="left")
+    combined = bins.agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"})
+    complete = bins["close"].count() == needed
+    return combined[complete]
+
+
 # ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
