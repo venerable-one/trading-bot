@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27T21:44:09+00:00",
+  "generated": "2026-11-27T21:47:26+00:00",
   "paper_trading_only": true,
   "strategy": "sma_cross(fast=20, slow=50)",
   "symbol": "BTC/USDT",
