@@ -6,7 +6,7 @@ A learning project: I'm building my own trading bot from scratch to learn how al
 trading works, test strategies honestly (fees, slippage, no lookahead, compared against
 buy-and-hold), and run the best one on paper.
 
-**Status:** Milestone 5 (paper trader). Verdict so far: [no real edge found](reports/m4_verdict.md). See [PLAN.md](PLAN.md) for the full roadmap.
+**Status:** Milestone 6 (dashboard + hourly run). Verdict so far: [no real edge found](reports/m4_verdict.md). See [PLAN.md](PLAN.md) for the full roadmap.
 
 ## Get market data
 
@@ -76,6 +76,21 @@ slippage and fees, and saves everything to `state/paper_state.json`, including a
 every decision and its reason. It's safe to run as often as you like: it never acts twice
 on the same candle, and skips stale data. Set `kill_switch: true` in `config.yaml` to stop
 all trading. There is no order-placing code anywhere in the project, and a test checks that.
+
+## Dashboard and hourly run
+
+```powershell
+python -m bot.report   # builds reports/site/index.html + summary.json from the local account
+```
+
+The dashboard shows the paper account against buy-and-hold, drawdown, every trade, recent
+decisions with their reasons, and a backtest of exactly the same hours (a test replays identical
+prices through both and checks they agree).
+
+A GitHub Action (`.github/workflows/paper.yml`) runs every hour: one paper step, then a fresh
+dashboard, both saved to the `paper-data` branch so `main` only holds code. Every two hours it also
+publishes the dashboard to Cloudflare Pages (about 360 deploys a month, under the free plan's 500),
+once the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are set.
 
 ## Setup (Windows, PowerShell)
 

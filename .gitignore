@@ -23,3 +23,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Locally built dashboard (the live one lives on the paper-data branch) ---
+reports/site/
+.claude/
+paper-data/

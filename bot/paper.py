@@ -141,6 +141,7 @@ def step(config: dict, market=None, state_path: Path = STATE_PATH) -> dict:
         return finish("SKIP", "kill switch is on in config.yaml, so no trading")
 
     market = market or LiveMarket(config)
+    decision["exchange"] = getattr(market, "exchange_name", "unknown")
     candles = market.closed_candles(symbol, timeframe, CANDLES_NEEDED)
     newest = candles.index[-1]
     decision["candle"] = newest.isoformat()
@@ -237,11 +238,12 @@ def print_status(state_path: Path = STATE_PATH) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Paper trader (no real money).")
     parser.add_argument("--status", action="store_true", help="show the account without trading")
+    parser.add_argument("--state", type=Path, default=STATE_PATH, help="where the account is saved")
     args = parser.parse_args()
     if args.status:
-        print_status()
+        print_status(args.state)
     else:
-        step(load_config())
+        step(load_config(), state_path=args.state)
 
 
 if __name__ == "__main__":
