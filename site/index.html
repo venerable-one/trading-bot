@@ -61,7 +61,7 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--series-1); out
 <main>
 <h1>Trading bot: live paper test</h1>
 <p class="sub">sma_cross(fast=20, slow=50) on BTC/USDT, 1h candles. Started 2026-11-27 21:41 UTC with 10,000.00 of simulated cash.
-Last updated 2026-11-27 21:41 UTC.</p>
+Last updated 2026-11-27 21:44 UTC.</p>
 
 <section class="card" aria-label="Headline numbers">
   <div class="hero">
@@ -107,7 +107,8 @@ were sold now, after costs.</p>
 <p class="muted">Every run is logged with its reason, including the runs where it did nothing.</p>
 <div class="card table-wrap"><table>
 <thead><tr><th>Run (UTC)</th><th>Action</th><th>Reason</th></tr></thead>
-<tbody><tr><td>2026-11-27 21:41 UTC</td><td class="action">BUY</td><td>2026-11-27 20:00 candle: SMA20 60,930.28 is above SMA50 60,744.89 -&gt; wants to HOLD; bought 0.166806 at 59,889.83 (incl. slippage), fee 9.99</td></tr></tbody></table></div>
+<tbody><tr><td>2026-11-27 21:44 UTC</td><td class="action">SKIP</td><td>already acted on the 2026-11-27 20:00 candle; waiting for the next one</td></tr>
+<tr><td>2026-11-27 21:41 UTC</td><td class="action">BUY</td><td>2026-11-27 20:00 candle: SMA20 60,930.28 is above SMA50 60,744.89 -&gt; wants to HOLD; bought 0.166806 at 59,889.83 (incl. slippage), fee 9.99</td></tr></tbody></table></div>
 
 <h2>How to read this honestly</h2>
 <p>This is a learning project. No real money is involved and no exchange account exists: the bot reads
@@ -117,7 +118,7 @@ each way.</p>
 final 30%. None showed a real edge over buy-and-hold after costs, and this strategy in particular
 lost money in that test. It runs here to test the machinery and to see how live results compare with
 the backtest, not because it's expected to win. The code, tests and full testing write-up are on <a href="https://github.com/venerable-one/trading-bot">GitHub</a>.</p>
-<p class="muted">Page built 2026-11-27 21:42 UTC. Data: Kraken public market data.</p>
+<p class="muted">Page built 2026-11-27 21:44 UTC. Data: Kraken public market data.</p>
 </main>
 <script type="application/json" id="report-data">{"times": ["2026-11-27T20:00:00+00:00"], "equity": [9985.02], "buy_hold": [9985.02], "equity_dd": [-0.001498], "buy_hold_dd": [-0.001498]}</script>
 <script src="https://cdn.plot.ly/plotly-basic-4.1.1.min.js" defer></script>

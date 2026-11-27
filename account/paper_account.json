@@ -39,6 +39,13 @@
       "missed_candles": 0,
       "signal": 1,
       "price": 59859.9
+    },
+    {
+      "run_at": "2026-11-27T21:44:06+00:00",
+      "candle": "2026-11-27T20:00:00+00:00",
+      "action": "SKIP",
+      "reason": "already acted on the 2026-11-27 20:00 candle; waiting for the next one",
+      "exchange": "kraken"
     }
   ]
 }
