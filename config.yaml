@@ -1,0 +1,40 @@
+# Trading bot settings. PAPER TRADING ONLY: no real money, no API keys.
+
+# Which markets to look at.
+symbols:
+  - BTC/USDT
+  - ETH/USDT
+
+# Candle size. "1h" = one candle per hour.
+timeframe: 1h
+
+# Where data comes from. Public endpoints only (no account needed).
+exchange: binance          # first choice
+fallback_exchange: kraken  # used if Binance can't be reached
+history_years: 3           # how much history to download
+
+# Costs. Applied to every simulated trade so results stay honest.
+fee_rate: 0.001       # 0.1% per side (paid on buy AND on sell)
+slippage_rate: 0.0005 # 0.05%: we assume we fill slightly worse than the quoted price
+
+# Simulated money. Not real.
+starting_cash: 10000
+
+# Strategy parameters (used from Milestone 2 onwards).
+strategies:
+  sma_cross:
+    fast: 20
+    slow: 50
+  rsi_meanrev:
+    period: 14
+    buy_below: 30
+    sell_above: 55
+  donchian_breakout:
+    entry_period: 20
+    exit_period: 10
+
+# Paper trader (Milestone 5).
+paper:
+  strategy: sma_cross
+  symbol: BTC/USDT
+  kill_switch: false   # set to true to stop all trading immediately

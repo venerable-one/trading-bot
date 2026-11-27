@@ -1,0 +1,19 @@
+# Market data (public endpoints only, no API keys)
+ccxt>=4.4
+
+# Data and signals
+pandas>=2.2
+numpy>=2.0
+
+# Config
+pyyaml>=6.0
+
+# Charts and reports
+matplotlib>=3.9
+plotly>=5.24
+
+# Cross-checking our own backtester (Milestone 3)
+backtesting>=0.6
+
+# Tests
+pytest>=8.3
