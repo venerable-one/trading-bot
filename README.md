@@ -89,7 +89,7 @@ Then work through the pipeline. Each command prints its results in the terminal:
 
 | Command | What it does | Time |
 |---|---|---|
-| `python -m bot.data` | Download and check ~3 years of hourly candles (later runs fetch only new ones) | a few minutes the first time |
+| `python -m bot.data` | Download and check ~3 years of hourly candles (later runs fetch only new ones) | under a minute the first time |
 | `python -m bot.strategies` | How often each strategy is in the market | seconds |
 | `python -m bot.backtest` | Every strategy vs buy-and-hold, with and without costs | seconds |
 | `python -m bot.crosscheck` | My backtester vs the `backtesting.py` library on the same trades | seconds |
@@ -135,7 +135,8 @@ this project follows, and the tests that enforce them:
 
 ### 1. Three years, default settings (`python -m bot.backtest`)
 
-Hourly candles, 2023-11-28 → 2026-11-27, starting with 10,000 of simulated cash.
+Hourly candles, 2023-11-28 → 2026-11-27, starting with 10,000 of simulated cash. The download
+always covers the last 3 years, so if you run this later your numbers will differ a little.
 
 | | BTC after costs | BTC without costs | ETH after costs | ETH without costs | Trades (BTC / ETH) |
 |---|---|---|---|---|---|
