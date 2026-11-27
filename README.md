@@ -6,7 +6,7 @@ A learning project: I'm building my own trading bot from scratch to learn how al
 trading works, test strategies honestly (fees, slippage, no lookahead, compared against
 buy-and-hold), and run the best one on paper.
 
-**Status:** Milestone 3 (backtester + metrics). See [PLAN.md](PLAN.md) for the full roadmap.
+**Status:** Milestone 4 (honest testing). Verdict so far: [no real edge found](reports/m4_verdict.md). See [PLAN.md](PLAN.md) for the full roadmap.
 
 ## Get market data
 
@@ -49,6 +49,19 @@ open of candle t+1, buys fill 0.05% above the open and sells 0.05% below (slippa
 every fill pays a 0.1% fee. Anything still held at the end is sold at the last close, with
 costs, so buy-and-hold pays to get out too. The fee and fill logic is tested against numbers
 worked out by hand, and the engine matches `backtesting.py` to within 0.02%.
+
+## Honest testing
+
+```powershell
+python -m bot.walkforward
+```
+
+The first 70% of the data is for tuning and the last 30% is a holdout that tuning never
+sees (a test scrambles the holdout prices and checks the tuning picks don't change). A small
+grid of settings and candle sizes is tried on the tuning period and the best Sharpe after
+costs is kept. Walk-forward (tune 12 months, test the next 3, slide) gives more unseen
+results, and the chosen settings run once on the holdout. The grid and rules were committed
+before the first real run (`83df09b`).
 
 ## Setup (Windows, PowerShell)
 
