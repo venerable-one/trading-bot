@@ -6,7 +6,18 @@ A learning project: I'm building my own trading bot from scratch to learn how al
 trading works, test strategies honestly (fees, slippage, no lookahead, compared against
 buy-and-hold), and run the best one on paper.
 
-**Status:** Milestone 0 (setup). See [PLAN.md](PLAN.md) for the full roadmap.
+**Status:** Milestone 1 (market data). See [PLAN.md](PLAN.md) for the full roadmap.
+
+## Get market data
+
+```powershell
+python -m bot.data
+```
+
+Downloads ~3 years of hourly candles for the symbols in `config.yaml` from Binance's public
+API (no account needed), caches them in `data/`, and checks them for duplicates, ordering,
+bad prices and gaps. Re-running only fetches candles newer than the cache. Unfinished
+candles are always dropped, so nothing ever sees a price that's still moving.
 
 ## Setup (Windows, PowerShell)
 
