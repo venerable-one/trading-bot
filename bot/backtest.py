@@ -56,6 +56,35 @@ class BacktestResult:
     starting_cash: float = 0.0
 
 
+def simulate_buy(cash: float, market_price: float, fee_rate: float, slippage_rate: float) -> dict:
+    """Spend all cash on coins. Shared by the backtester and the paper trader.
+
+    We fill a little above the market price (slippage), and keep back exactly
+    enough cash to pay the fee:  units x fill x (1 + fee_rate) = cash
+    """
+    fill = market_price * (1 + slippage_rate)
+    units = cash / (fill * (1 + fee_rate))
+    return {
+        "units": units,
+        "fill": fill,
+        "fee": units * fill * fee_rate,
+        "slippage": units * (fill - market_price),
+    }
+
+
+def simulate_sell(units: float, market_price: float, fee_rate: float, slippage_rate: float) -> dict:
+    """Sell all coins. We fill a little below the market price and pay a fee on the proceeds."""
+    fill = market_price * (1 - slippage_rate)
+    proceeds = units * fill
+    fee = proceeds * fee_rate
+    return {
+        "cash": proceeds - fee,
+        "fill": fill,
+        "fee": fee,
+        "slippage": units * (market_price - fill),
+    }
+
+
 def run_backtest(
     candles: pd.DataFrame,
     signals: pd.Series,
@@ -80,16 +109,14 @@ def run_backtest(
 
     def sell(i: int, market_price: float) -> None:
         nonlocal cash, units, fees_paid, slippage_paid, open_trade
-        fill = market_price * (1 - slippage_rate)
-        proceeds = units * fill
-        fee = proceeds * fee_rate
-        cash += proceeds - fee
-        fees_paid += fee
-        slippage_paid += units * (market_price - fill)
+        sale = simulate_sell(units, market_price, fee_rate, slippage_rate)
+        cash += sale["cash"]
+        fees_paid += sale["fee"]
+        slippage_paid += sale["slippage"]
         trades.append(Trade(
             entry_time=open_trade["time"], entry_price=open_trade["price"],
-            exit_time=times[i], exit_price=fill, units=units,
-            cash_in=open_trade["cash_in"], cash_out=cash, fees=open_trade["fee"] + fee,
+            exit_time=times[i], exit_price=sale["fill"], units=units,
+            cash_in=open_trade["cash_in"], cash_out=cash, fees=open_trade["fee"] + sale["fee"],
         ))
         units = 0.0
         open_trade = None
@@ -99,16 +126,12 @@ def run_backtest(
         if i > 0:
             want_long = targets[i - 1] == 1
             if want_long and units == 0:
-                fill = opens[i] * (1 + slippage_rate)
-                # Spend all cash, leaving exactly enough to pay the fee:
-                # units * fill * (1 + fee_rate) = cash
-                cash_in = cash
-                units = cash / (fill * (1 + fee_rate))
-                fee = units * fill * fee_rate
+                buy = simulate_buy(cash, opens[i], fee_rate, slippage_rate)
+                open_trade = {"time": times[i], "price": buy["fill"], "cash_in": cash, "fee": buy["fee"]}
+                units = buy["units"]
                 cash = 0.0
-                fees_paid += fee
-                slippage_paid += units * (fill - opens[i])
-                open_trade = {"time": times[i], "price": fill, "cash_in": cash_in, "fee": fee}
+                fees_paid += buy["fee"]
+                slippage_paid += buy["slippage"]
             elif not want_long and units > 0:
                 sell(i, opens[i])
 

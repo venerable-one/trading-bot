@@ -29,3 +29,9 @@ class DonchianBreakout(Strategy):
         lower = candles["low"].rolling(self.exit_period).min().shift(1)
         close = candles["close"]
         return hold_between(enter=close > upper, exit=close < lower)
+
+    def explain(self, candles: pd.DataFrame) -> str:
+        upper = candles["high"].iloc[-self.entry_period - 1:-1].max()
+        lower = candles["low"].iloc[-self.exit_period - 1:-1].min()
+        return (f"close {candles['close'].iloc[-1]:,.2f}, previous {self.entry_period}-candle high {upper:,.2f}, "
+                f"previous {self.exit_period}-candle low {lower:,.2f}")

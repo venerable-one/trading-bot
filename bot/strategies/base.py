@@ -26,6 +26,10 @@ class Strategy(ABC):
     def generate_signals(self, candles: pd.DataFrame) -> pd.Series:
         """Return a Series of 0/1 with the same index as `candles`."""
 
+    def explain(self, candles: pd.DataFrame) -> str:
+        """Plain-words reason for the signal on the LAST candle, for the paper trader's log."""
+        return ""
+
     def params(self) -> dict:
         """The strategy's settings, e.g. {'fast': 20, 'slow': 50}."""
         return dict(vars(self))

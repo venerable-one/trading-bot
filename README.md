@@ -6,7 +6,7 @@ A learning project: I'm building my own trading bot from scratch to learn how al
 trading works, test strategies honestly (fees, slippage, no lookahead, compared against
 buy-and-hold), and run the best one on paper.
 
-**Status:** Milestone 4 (honest testing). Verdict so far: [no real edge found](reports/m4_verdict.md). See [PLAN.md](PLAN.md) for the full roadmap.
+**Status:** Milestone 5 (paper trader). Verdict so far: [no real edge found](reports/m4_verdict.md). See [PLAN.md](PLAN.md) for the full roadmap.
 
 ## Get market data
 
@@ -62,6 +62,20 @@ grid of settings and candle sizes is tried on the tuning period and the best Sha
 costs is kept. Walk-forward (tune 12 months, test the next 3, slide) gives more unseen
 results, and the chosen settings run once on the holdout. The grid and rules were committed
 before the first real run (`83df09b`).
+
+## Paper trading
+
+```powershell
+python -m bot.paper            # one step: act on the newest closed candle
+python -m bot.paper --status   # where the paper account stands
+```
+
+Each step fetches public candles, asks the strategy (set in `config.yaml` under `paper:`)
+for its signal on the newest closed candle, simulates the fill at the current price with
+slippage and fees, and saves everything to `state/paper_state.json`, including a log of
+every decision and its reason. It's safe to run as often as you like: it never acts twice
+on the same candle, and skips stale data. Set `kill_switch: true` in `config.yaml` to stop
+all trading. There is no order-placing code anywhere in the project, and a test checks that.
 
 ## Setup (Windows, PowerShell)
 

@@ -55,7 +55,7 @@ def cache_path(exchange_name: str, symbol: str, timeframe: str) -> Path:
 # ---------------------------------------------------------------------------
 
 def make_exchange(name: str) -> ccxt.Exchange:
-    # No apiKey / secret on purpose: we only read public market data.
+    # No API key or secret on purpose: we only read public market data.
     exchange_class = getattr(ccxt, name)
     return exchange_class({"enableRateLimit": True, "timeout": 20_000})
 

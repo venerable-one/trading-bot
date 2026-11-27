@@ -31,3 +31,10 @@ class SmaCross(Strategy):
         slow_avg = close.rolling(self.slow).mean()
         # Comparing with a missing (NaN) average gives False, so warm-up candles are 0.
         return (fast_avg > slow_avg).astype(int)
+
+    def explain(self, candles: pd.DataFrame) -> str:
+        close = candles["close"]
+        fast = close.rolling(self.fast).mean().iloc[-1]
+        slow = close.rolling(self.slow).mean().iloc[-1]
+        relation = "above" if fast > slow else "not above"
+        return f"SMA{self.fast} {fast:,.2f} is {relation} SMA{self.slow} {slow:,.2f}"

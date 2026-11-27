@@ -43,3 +43,7 @@ class RsiMeanRev(Strategy):
     def generate_signals(self, candles: pd.DataFrame) -> pd.Series:
         score = rsi(candles["close"], self.period)
         return hold_between(enter=score < self.buy_below, exit=score > self.sell_above)
+
+    def explain(self, candles: pd.DataFrame) -> str:
+        score = rsi(candles["close"], self.period).iloc[-1]
+        return f"RSI{self.period} {score:.1f} (buy below {self.buy_below}, sell above {self.sell_above})"
