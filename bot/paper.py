@@ -28,7 +28,8 @@ from pathlib import Path
 import pandas as pd
 
 from bot.backtest import simulate_buy, simulate_sell
-from bot.data import COLUMNS, PRICE_COLUMNS, connect, drop_unclosed, load_config, timeframe_ms
+from bot.data import (COLUMNS, PRICE_COLUMNS, connect, drop_unclosed, load_cache, load_config,
+                      merge_candles, save_cache, timeframe_ms)
 from bot.strategies import build_strategy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,6 +119,24 @@ def iso_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def candles_path(state_path: Path) -> Path:
+    """Candles are saved next to the account, e.g. account/candles.csv."""
+    return state_path.with_name("candles.csv")
+
+
+def remember_candles(candles: pd.DataFrame, state_path: Path) -> None:
+    """Add the candles we just fetched to the saved copy.
+
+    The dashboard replays these through the backtester. Saving them matters because
+    some exchanges (Kraken) only serve the last ~720 candles, so after a few weeks the
+    start of the paper period couldn't be downloaded again.
+    """
+    fresh = candles.reset_index(drop=True)
+    fresh.insert(0, "timestamp", [int(t.timestamp() * 1000) for t in candles.index])
+    path = candles_path(state_path)
+    save_cache(merge_candles(load_cache(path), fresh), path)
+
+
 # ---------------------------------------------------------------------------
 # One step
 # ---------------------------------------------------------------------------
@@ -143,6 +162,7 @@ def step(config: dict, market=None, state_path: Path = STATE_PATH) -> dict:
     market = market or LiveMarket(config)
     decision["exchange"] = getattr(market, "exchange_name", "unknown")
     candles = market.closed_candles(symbol, timeframe, CANDLES_NEEDED)
+    remember_candles(candles, state_path)
     newest = candles.index[-1]
     decision["candle"] = newest.isoformat()
     step_ms = timeframe_ms(timeframe)

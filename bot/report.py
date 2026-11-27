@@ -22,7 +22,7 @@ import pandas as pd
 
 from bot.backtest import run_backtest, simulate_sell
 from bot.data import connect, fetch_candles, load_config, timeframe_ms
-from bot.paper import CANDLES_NEEDED, STATE_PATH
+from bot.paper import CANDLES_NEEDED, STATE_PATH, candles_path
 from bot.strategies import build_strategy
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,6 +74,16 @@ def summarize_account(state: dict) -> dict:
         "position": "holding" if state["units"] > 0 else "cash",
         "steps": len(points),
     }
+
+
+def load_saved_candles(state_path: Path) -> pd.DataFrame | None:
+    """The candles the paper trader saved next to its account, or None if there aren't any."""
+    path = candles_path(state_path)
+    if not path.exists():
+        return None
+    candles = pd.read_csv(path)
+    candles.index = pd.to_datetime(candles["timestamp"], unit="ms", utc=True).rename("time")
+    return candles
 
 
 def backtest_same_period(state: dict, config: dict, candles: pd.DataFrame | None = None) -> dict | None:
@@ -486,7 +496,7 @@ def main() -> None:
     state = json.loads(args.state.read_text())
 
     try:
-        backtest = backtest_same_period(state, config)
+        backtest = backtest_same_period(state, config, load_saved_candles(args.state))
     except Exception as error:  # the page must still build if the exchange is unreachable
         print(f"Backtest comparison skipped: {error}")
         backtest = None

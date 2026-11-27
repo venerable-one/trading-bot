@@ -8,7 +8,8 @@ import pandas as pd
 import pytest
 
 from bot.paper import new_state, step
-from bot.report import backtest_same_period, build_page, build_summary, summarize_account
+from bot.report import (backtest_same_period, build_page, build_summary, load_saved_candles,
+                        summarize_account)
 from tests.helpers import random_walk_candles
 from tests.test_paper import CONFIG, FakeMarket, RISING, RISING_THEN_FALLING
 
@@ -99,9 +100,14 @@ def test_paper_trader_and_backtester_agree_on_identical_prices(tmp_path):
     config = copy.deepcopy(CONFIG)
     config["strategies"]["sma_cross"] = {"fast": 5, "slow": 20}
 
-    state = replay(candles, config, tmp_path / "state.json", first=300, last=598)
+    state_path = tmp_path / "state.json"
+    state = replay(candles, config, state_path, first=300, last=598)
     summary = summarize_account(state)
-    backtest = backtest_same_period(state, config, candles)
+    # Use ONLY the candles the paper trader saved, not the full history: proves they're enough.
+    saved = load_saved_candles(state_path)
+    assert saved.index[0] == candles.index[1]   # first step saved 300 candles of warm-up
+    assert saved.index.is_unique and saved.index.is_monotonic_increasing
+    backtest = backtest_same_period(state, config, saved)
 
     holding = 1 if state["units"] > 0 else 0
     assert summary["trades_closed"] >= 5                           # it actually traded
