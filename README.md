@@ -61,7 +61,7 @@ sees (a test scrambles the holdout prices and checks the tuning picks don't chan
 grid of settings and candle sizes is tried on the tuning period and the best Sharpe after
 costs is kept. Walk-forward (tune 12 months, test the next 3, slide) gives more unseen
 results, and the chosen settings run once on the holdout. The grid and rules were committed
-before the first real run (`83df09b`).
+before the first real run (`f5ea405`).
 
 ## Paper trading
 

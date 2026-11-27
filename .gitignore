@@ -28,3 +28,6 @@ desktop.ini
 reports/site/
 .claude/
 paper-data/
+
+# Full original brief, kept local only
+PLAN-original.md

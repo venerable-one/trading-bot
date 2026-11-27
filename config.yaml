@@ -38,3 +38,7 @@ paper:
   strategy: sma_cross
   symbol: BTC/USDT
   kill_switch: false   # set to true to stop all trading immediately
+
+# Dashboard (Milestone 6).
+report:
+  repo_url: https://github.com/venerable-one/trading-bot

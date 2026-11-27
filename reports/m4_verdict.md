@@ -1,6 +1,6 @@
 # Milestone 4 verdict: is there a real edge?
 
-Rules committed before the run: `83df09b`. Raw numbers: [`m4_results.json`](m4_results.json).
+Rules committed before the run: `f5ea405`. Raw numbers: [`m4_results.json`](m4_results.json).
 Reproduce with `python -m bot.walkforward`.
 
 | Period | Dates | BTC buy-and-hold | ETH buy-and-hold |
