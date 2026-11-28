@@ -61,7 +61,7 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--series-1); out
 <main>
 <h1>Trading bot: live paper test</h1>
 <p class="sub">sma_cross(fast=20, slow=50) on BTC/USDT, 1h candles. Started 2026-11-27 21:41 UTC with 10,000.00 of simulated cash.
-Last updated 2026-11-28 03:51 UTC.</p>
+Last updated 2026-11-28 12:53 UTC.</p>
 
 <section class="card" aria-label="Headline numbers">
   <div class="hero">
@@ -69,12 +69,12 @@ Last updated 2026-11-28 03:51 UTC.</p>
       <div class="value">9,982.35</div>
       <div class="down">−0.18% since start</div></div>
     <div><div class="label"><span class="key s2"></span>Buy-and-hold, same start</div>
-      <div class="compare">9,997.34</div>
-      <div class="down">−0.03%</div></div>
+      <div class="compare">9,878.90</div>
+      <div class="down">−1.21%</div></div>
   </div>
 </section>
 <div class="tiles">
-  <div class="card tile"><div class="label">Ahead of buy-and-hold by</div><div class="value down">−0.15 pts</div></div>
+  <div class="card tile"><div class="label">Ahead of buy-and-hold by</div><div class="value up">+1.03 pts</div></div>
   <div class="card tile"><div class="label">Worst drawdown</div><div class="value">−0.2%</div></div>
   <div class="card tile"><div class="label">Trades closed</div><div class="value">1</div></div>
   <div class="card tile"><div class="label">Fees + slippage paid</div><div class="value">29.97</div></div>
@@ -91,7 +91,7 @@ Last updated 2026-11-28 03:51 UTC.</p>
 <details><summary>Show the chart data as a table</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>Candle</th><th class="num">Price</th><th class="num">Paper account</th><th class="num">Buy-and-hold</th><th>Position</th></tr></thead>
-<tbody><tr><td>2026-11-28 02:00 UTC</td><td class="num">59,933.80</td><td class="num">9,982.35</td><td class="num">9,997.34</td><td>cash</td></tr>
+<tbody><tr><td>2026-11-28 11:00 UTC</td><td class="num">59,223.70</td><td class="num">9,982.35</td><td class="num">9,878.90</td><td>cash</td></tr>
 <tr><td>2026-11-27 20:00 UTC</td><td class="num">59,859.90</td><td class="num">9,985.02</td><td class="num">9,985.02</td><td>holding</td></tr></tbody></table></div></details>
 
 <h2>Does the live simulation match the backtest?</h2>
@@ -109,7 +109,8 @@ were sold now, after costs.</p>
 <p class="muted">Every run is logged with its reason, including the runs where it did nothing.</p>
 <div class="card table-wrap"><table>
 <thead><tr><th>Run (UTC)</th><th>Action</th><th>Reason</th></tr></thead>
-<tbody><tr><td>2026-11-28 03:51 UTC</td><td class="action">SELL</td><td>2026-11-28 02:00 candle: SMA20 60,490.68 is not above SMA50 60,704.55 -&gt; wants CASH; sold at 59,903.83 (incl. slippage), fee 9.99 (missed 5 candles since last run)</td></tr>
+<tbody><tr><td>2026-11-28 12:53 UTC</td><td class="action">HOLD</td><td>2026-11-28 11:00 candle: SMA20 59,806.62 is not above SMA50 60,505.67 -&gt; wants CASH; already in cash (missed 8 candles since last run)</td></tr>
+<tr><td>2026-11-28 03:51 UTC</td><td class="action">SELL</td><td>2026-11-28 02:00 candle: SMA20 60,490.68 is not above SMA50 60,704.55 -&gt; wants CASH; sold at 59,903.83 (incl. slippage), fee 9.99 (missed 5 candles since last run)</td></tr>
 <tr><td>2026-11-27 21:47 UTC</td><td class="action">SKIP</td><td>already acted on the 2026-11-27 20:00 candle; waiting for the next one</td></tr>
 <tr><td>2026-11-27 21:44 UTC</td><td class="action">SKIP</td><td>already acted on the 2026-11-27 20:00 candle; waiting for the next one</td></tr>
 <tr><td>2026-11-27 21:41 UTC</td><td class="action">BUY</td><td>2026-11-27 20:00 candle: SMA20 60,930.28 is above SMA50 60,744.89 -&gt; wants to HOLD; bought 0.166806 at 59,889.83 (incl. slippage), fee 9.99</td></tr></tbody></table></div>
@@ -122,9 +123,9 @@ each way.</p>
 final 30%. None showed a real edge over buy-and-hold after costs, and this strategy in particular
 lost money in that test. It runs here to test the machinery and to see how live results compare with
 the backtest, not because it's expected to win. The code, tests and full testing write-up are on <a href="https://github.com/venerable-one/trading-bot">GitHub</a>.</p>
-<p class="muted">Page built 2026-11-28 03:51 UTC. Data: Kraken public market data.</p>
+<p class="muted">Page built 2026-11-28 12:53 UTC. Data: Kraken public market data.</p>
 </main>
-<script type="application/json" id="report-data">{"times": ["2026-11-27T20:00:00+00:00", "2026-11-28T02:00:00+00:00"], "equity": [9985.02, 9982.35], "buy_hold": [9985.02, 9997.34], "equity_dd": [-0.001498, -0.001765], "buy_hold_dd": [-0.001498, -0.000266]}</script>
+<script type="application/json" id="report-data">{"times": ["2026-11-27T20:00:00+00:00", "2026-11-28T02:00:00+00:00", "2026-11-28T11:00:00+00:00"], "equity": [9985.02, 9982.35, 9982.35], "buy_hold": [9985.02, 9997.34, 9878.9], "equity_dd": [-0.001498, -0.001765, -0.001765], "buy_hold_dd": [-0.001498, -0.000266, -0.01211]}</script>
 <script src="https://cdn.plot.ly/plotly-basic-4.1.1.min.js" defer></script>
 <script>
 window.addEventListener("load", function () {
