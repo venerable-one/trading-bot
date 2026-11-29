@@ -61,7 +61,7 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--series-1); out
 <main>
 <h1>Trading bot: live paper test</h1>
 <p class="sub">sma_cross(fast=20, slow=50) on BTC/USDT, 1h candles. Started 2026-11-27 21:41 UTC with 10,000.00 of simulated cash.
-Last updated 2026-11-28 20:53 UTC.</p>
+Last updated 2026-11-29 10:14 UTC.</p>
 
 <section class="card" aria-label="Headline numbers">
   <div class="hero">
@@ -69,12 +69,12 @@ Last updated 2026-11-28 20:53 UTC.</p>
       <div class="value">9,982.35</div>
       <div class="down">−0.18% since start</div></div>
     <div><div class="label"><span class="key s2"></span>Buy-and-hold, same start</div>
-      <div class="compare">9,894.65</div>
-      <div class="down">−1.05%</div></div>
+      <div class="compare">9,781.33</div>
+      <div class="down">−2.19%</div></div>
   </div>
 </section>
 <div class="tiles">
-  <div class="card tile"><div class="label">Ahead of buy-and-hold by</div><div class="value up">+0.88 pts</div></div>
+  <div class="card tile"><div class="label">Ahead of buy-and-hold by</div><div class="value up">+2.01 pts</div></div>
   <div class="card tile"><div class="label">Worst drawdown</div><div class="value">−0.2%</div></div>
   <div class="card tile"><div class="label">Trades closed</div><div class="value">1</div></div>
   <div class="card tile"><div class="label">Fees + slippage paid</div><div class="value">29.97</div></div>
@@ -91,7 +91,8 @@ Last updated 2026-11-28 20:53 UTC.</p>
 <details><summary>Show the chart data as a table</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>Candle</th><th class="num">Price</th><th class="num">Paper account</th><th class="num">Buy-and-hold</th><th>Position</th></tr></thead>
-<tbody><tr><td>2026-11-28 19:00 UTC</td><td class="num">59,318.13</td><td class="num">9,982.35</td><td class="num">9,894.65</td><td>cash</td></tr>
+<tbody><tr><td>2026-11-29 09:00 UTC</td><td class="num">58,638.80</td><td class="num">9,982.35</td><td class="num">9,781.33</td><td>cash</td></tr>
+<tr><td>2026-11-28 19:00 UTC</td><td class="num">59,318.13</td><td class="num">9,982.35</td><td class="num">9,894.65</td><td>cash</td></tr>
 <tr><td>2026-11-27 20:00 UTC</td><td class="num">59,859.90</td><td class="num">9,985.02</td><td class="num">9,985.02</td><td>holding</td></tr></tbody></table></div></details>
 
 <h2>Does the live simulation match the backtest?</h2>
@@ -100,7 +101,7 @@ They should land close together, not identical: the paper trader fills at the li
 after each candle closes, the backtester at the next candle's open. Both are valued as if everything
 were sold now, after costs.</p>
 <div class="card table-wrap"><table><thead><tr><th></th><th class="num">Value if sold now</th><th class="num">Return</th><th class="num">Trades closed</th><th class="num">Costs</th></tr></thead><tbody><tr><td>Paper trader (live)</td><td class="num">9,982.35</td><td class="num">−0.18%</td><td class="num">1</td><td class="num">29.97</td></tr>
-<tr><td>Backtester, same hours</td><td class="num">9,986.41</td><td class="num">−0.14%</td><td class="num">1</td><td class="num">29.98</td></tr></tbody></table><p class="muted">Gap between the two: −0.04%.</p></div>
+<tr><td>Backtester, same hours</td><td class="num">9,976.46</td><td class="num">−0.24%</td><td class="num">1</td><td class="num">29.96</td></tr></tbody></table><p class="muted">Gap between the two: +0.06%.</p></div>
 
 <h2>Trades</h2>
 <div class="card table-wrap"><table><thead><tr><th>Bought (UTC)</th><th class="num">Price</th><th>Sold (UTC)</th><th class="num">Price</th><th class="num">Result after costs</th><th class="num">Fees</th></tr></thead><tbody><tr><td>2026-11-27 21:41 UTC</td><td class="num">59,889.83</td><td>2026-11-28 03:51 UTC</td><td class="num">59,903.83</td><td class="num down">−0.18%</td><td class="num">19.98</td></tr></tbody></table></div>
@@ -109,7 +110,9 @@ were sold now, after costs.</p>
 <p class="muted">Every run is logged with its reason, including the runs where it did nothing.</p>
 <div class="card table-wrap"><table>
 <thead><tr><th>Run (UTC)</th><th>Action</th><th>Reason</th></tr></thead>
-<tbody><tr><td>2026-11-28 20:53 UTC</td><td class="action">HOLD</td><td>2026-11-28 19:00 candle: SMA20 59,599.56 is not above SMA50 60,294.58 -&gt; wants CASH; already in cash (missed 7 candles since last run)</td></tr>
+<tbody><tr><td>2026-11-29 10:14 UTC</td><td class="action">HOLD</td><td>2026-11-29 09:00 candle: SMA20 59,314.03 is not above SMA50 59,796.15 -&gt; wants CASH; already in cash (missed 8 candles since last run)</td></tr>
+<tr><td>2026-11-29 01:59 UTC</td><td class="action">HOLD</td><td>2026-11-29 00:00 candle: SMA20 59,431.19 is not above SMA50 60,161.13 -&gt; wants CASH; already in cash (missed 4 candles since last run)</td></tr>
+<tr><td>2026-11-28 20:53 UTC</td><td class="action">HOLD</td><td>2026-11-28 19:00 candle: SMA20 59,599.56 is not above SMA50 60,294.58 -&gt; wants CASH; already in cash (missed 7 candles since last run)</td></tr>
 <tr><td>2026-11-28 12:53 UTC</td><td class="action">HOLD</td><td>2026-11-28 11:00 candle: SMA20 59,806.62 is not above SMA50 60,505.67 -&gt; wants CASH; already in cash (missed 8 candles since last run)</td></tr>
 <tr><td>2026-11-28 03:51 UTC</td><td class="action">SELL</td><td>2026-11-28 02:00 candle: SMA20 60,490.68 is not above SMA50 60,704.55 -&gt; wants CASH; sold at 59,903.83 (incl. slippage), fee 9.99 (missed 5 candles since last run)</td></tr>
 <tr><td>2026-11-27 21:47 UTC</td><td class="action">SKIP</td><td>already acted on the 2026-11-27 20:00 candle; waiting for the next one</td></tr>
@@ -124,9 +127,9 @@ each way.</p>
 final 30%. None showed a real edge over buy-and-hold after costs, and this strategy in particular
 lost money in that test. It runs here to test the machinery and to see how live results compare with
 the backtest, not because it's expected to win. The code, tests and full testing write-up are on <a href="https://github.com/venerable-one/trading-bot">GitHub</a>.</p>
-<p class="muted">Page built 2026-11-28 20:53 UTC. Data: Binance, Kraken public market data.</p>
+<p class="muted">Page built 2026-11-29 10:14 UTC. Data: Binance, Kraken public market data.</p>
 </main>
-<script type="application/json" id="report-data">{"times": ["2026-11-27T20:00:00+00:00", "2026-11-28T02:00:00+00:00", "2026-11-28T11:00:00+00:00", "2026-11-28T19:00:00+00:00"], "equity": [9985.02, 9982.35, 9982.35, 9982.35], "buy_hold": [9985.02, 9997.34, 9878.9, 9894.65], "equity_dd": [-0.001498, -0.001765, -0.001765, -0.001765], "buy_hold_dd": [-0.001498, -0.000266, -0.01211, -0.010535]}</script>
+<script type="application/json" id="report-data">{"times": ["2026-11-27T20:00:00+00:00", "2026-11-28T02:00:00+00:00", "2026-11-28T11:00:00+00:00", "2026-11-28T19:00:00+00:00", "2026-11-29T00:00:00+00:00", "2026-11-29T09:00:00+00:00"], "equity": [9985.02, 9982.35, 9982.35, 9982.35, 9982.35, 9982.35], "buy_hold": [9985.02, 9997.34, 9878.9, 9894.65, 9882.25, 9781.33], "equity_dd": [-0.001498, -0.001765, -0.001765, -0.001765, -0.001765, -0.001765], "buy_hold_dd": [-0.001498, -0.000266, -0.01211, -0.010535, -0.011775, -0.021867]}</script>
 <script src="https://cdn.plot.ly/plotly-basic-4.1.1.min.js" defer></script>
 <script>
 window.addEventListener("load", function () {
