@@ -1,16 +1,16 @@
 {
-  "generated": "2026-11-28T20:53:20+00:00",
+  "generated": "2026-11-29T01:59:13+00:00",
   "paper_trading_only": true,
   "strategy": "sma_cross(fast=20, slow=50)",
   "symbol": "BTC/USDT",
   "timeframe": "1h",
   "started": "2026-11-27T21:41:58+00:00",
-  "last_candle": "2026-11-28T19:00:00+00:00",
+  "last_candle": "2026-11-29T00:00:00+00:00",
   "starting_cash": 10000,
   "equity": 9982.35345995973,
   "return": -0.001764654004027033,
-  "buy_hold_equity": 9894.646750265341,
-  "buy_hold_return": -0.010535324973465876,
+  "buy_hold_equity": 9882.248026756235,
+  "buy_hold_return": -0.011775197324376485,
   "if_sold_now": 9982.35345995973,
   "max_drawdown": -0.001764654004027033,
   "buy_hold_max_drawdown": -0.01211047829105627,
@@ -18,11 +18,11 @@
   "fees": 19.98235579577549,
   "slippage": 9.991180979636486,
   "position": "cash",
-  "steps": 4,
+  "steps": 5,
   "backtest_same_period": {
-    "if_sold_now": 9986.410741952934,
-    "return": -0.0013589258047066455,
+    "if_sold_now": 9976.46217952946,
+    "return": -0.0023537820470539428,
     "trades": 1,
-    "costs": 29.97962980626056
+    "costs": 29.964689533967444
   }
 }
