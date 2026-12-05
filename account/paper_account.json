@@ -10,7 +10,7 @@
   "units": 0.0,
   "open_trade": null,
   "benchmark_units": 0.16680645108443812,
-  "last_candle": "2026-12-04T17:00:00+00:00",
+  "last_candle": "2026-12-05T00:00:00+00:00",
   "fees_paid": 59.21979946931345,
   "slippage_paid": 29.609819191441687,
   "trades": [
@@ -149,6 +149,13 @@
       "price": 49147.7,
       "equity": 9588.997530218963,
       "buy_hold": 8198.153415962639,
+      "position": 0
+    },
+    {
+      "candle": "2026-12-05T00:00:00+00:00",
+      "price": 43781.5,
+      "equity": 9588.997530218963,
+      "buy_hold": 7303.036638153328,
       "position": 0
     }
   ],
@@ -316,6 +323,16 @@
       "missed_candles": 8,
       "signal": 0,
       "price": 49147.7
+    },
+    {
+      "run_at": "2026-12-05T01:45:17+00:00",
+      "candle": "2026-12-05T00:00:00+00:00",
+      "action": "HOLD",
+      "reason": "2026-12-05 00:00 candle: SMA20 49,767.22 is not above SMA50 52,610.60 -> wants CASH; already in cash (missed 6 candles since last run)",
+      "exchange": "kraken",
+      "missed_candles": 6,
+      "signal": 0,
+      "price": 43781.5
     }
   ]
 }
