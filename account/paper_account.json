@@ -6,19 +6,13 @@
   "starting_cash": 10000,
   "fee_rate": 0.001,
   "slippage_rate": 0.0005,
-  "cash": 0.0,
-  "units": 0.20408711454884496,
-  "open_trade": {
-    "entry_time": "2026-12-17T18:21:28+00:00",
-    "entry_price": 46338.457650000004,
-    "units": 0.20408711454884496,
-    "cash_in": 9466.539196546782,
-    "fee": 9.457082114432351
-  },
+  "cash": 9287.486015699124,
+  "units": 0.0,
+  "open_trade": null,
   "benchmark_units": 0.16680645108443812,
-  "last_candle": "2026-12-18T15:00:00+00:00",
-  "fees_paid": 107.07935366946901,
-  "slippage_paid": 53.53721698887202,
+  "last_candle": "2026-12-18T20:00:00+00:00",
+  "fees_paid": 116.37613646796663,
+  "slippage_paid": 58.18793374649877,
   "trades": [
     {
       "entry_time": "2026-11-27T21:41:58+00:00",
@@ -69,6 +63,16 @@
       "exit_time": "2026-12-14T13:54:15+00:00",
       "exit_price": 47013.0817,
       "cash_out": 9466.539196546782
+    },
+    {
+      "entry_time": "2026-12-17T18:21:28+00:00",
+      "entry_price": 46338.457650000004,
+      "units": 0.20408711454884496,
+      "cash_in": 9466.539196546782,
+      "fee": 18.753864912929973,
+      "exit_time": "2026-12-18T21:05:05+00:00",
+      "exit_price": 45553.01210000001,
+      "cash_out": 9287.486015699124
     }
   ],
   "equity": [
@@ -393,6 +397,13 @@
       "equity": 9208.410608443884,
       "buy_hold": 7526.307072929848,
       "position": 1
+    },
+    {
+      "candle": "2026-12-18T20:00:00+00:00",
+      "price": 45575.8,
+      "equity": 9287.486015699124,
+      "buy_hold": 7602.337453334135,
+      "position": 0
     }
   ],
   "decisions": [
@@ -869,6 +880,16 @@
       "missed_candles": 6,
       "signal": 1,
       "price": 45120.0
+    },
+    {
+      "run_at": "2026-12-18T21:05:05+00:00",
+      "candle": "2026-12-18T20:00:00+00:00",
+      "action": "SELL",
+      "reason": "2026-12-18 20:00 candle: SMA20 44,934.57 is not above SMA50 45,075.19 -> wants CASH; sold at 45,553.01 (incl. slippage), fee 9.30 (missed 4 candles since last run)",
+      "exchange": "kraken",
+      "missed_candles": 4,
+      "signal": 0,
+      "price": 45575.8
     }
   ]
 }
