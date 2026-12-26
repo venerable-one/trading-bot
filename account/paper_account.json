@@ -6,19 +6,13 @@
   "starting_cash": 10000,
   "fee_rate": 0.001,
   "slippage_rate": 0.0005,
-  "cash": 0.0,
-  "units": 0.19363439919721828,
-  "open_trade": {
-    "entry_time": "2026-12-23T00:24:13+00:00",
-    "entry_price": 47592.5844,
-    "units": 0.19363439919721828,
-    "cash_in": 9224.77704802344,
-    "fee": 9.215561486536902
-  },
+  "cash": 9535.186907254116,
+  "units": 0.0,
+  "open_trade": null,
   "benchmark_units": 0.16680645108443812,
-  "last_candle": "2026-12-26T08:00:00+00:00",
-  "fees_paid": 144.1039168214773,
-  "slippage_paid": 72.04951244908891,
+  "last_candle": "2026-12-26T15:00:00+00:00",
+  "fees_paid": 153.6486484603703,
+  "slippage_paid": 76.8242656451325,
   "trades": [
     {
       "entry_time": "2026-11-27T21:41:58+00:00",
@@ -89,6 +83,16 @@
       "exit_time": "2026-12-20T19:58:52+00:00",
       "exit_price": 46882.7469,
       "cash_out": 9224.77704802344
+    },
+    {
+      "entry_time": "2026-12-23T00:24:13+00:00",
+      "entry_price": 47592.5844,
+      "units": 0.19363439919721828,
+      "cash_in": 9224.77704802344,
+      "fee": 18.76029312542991,
+      "exit_time": "2026-12-26T16:16:52+00:00",
+      "exit_price": 49292.5414,
+      "cash_out": 9535.186907254116
     }
   ],
   "equity": [
@@ -637,6 +641,13 @@
       "equity": 9489.808906816552,
       "buy_hold": 8175.00068055212,
       "position": 1
+    },
+    {
+      "candle": "2026-12-26T15:00:00+00:00",
+      "price": 49317.2,
+      "equity": 9535.186907254116,
+      "buy_hold": 8226.427109421451,
+      "position": 0
     }
   ],
   "decisions": [
@@ -1433,6 +1444,16 @@
       "missed_candles": 6,
       "signal": 1,
       "price": 49008.9
+    },
+    {
+      "run_at": "2026-12-26T16:16:52+00:00",
+      "candle": "2026-12-26T15:00:00+00:00",
+      "action": "SELL",
+      "reason": "2026-12-26 15:00 candle: SMA20 49,385.03 is not above SMA50 49,449.78 -> wants CASH; sold at 49,292.54 (incl. slippage), fee 9.54 (missed 6 candles since last run)",
+      "exchange": "kraken",
+      "missed_candles": 6,
+      "signal": 0,
+      "price": 49317.2
     }
   ]
 }
