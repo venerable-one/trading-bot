@@ -6,19 +6,13 @@
   "starting_cash": 10000,
   "fee_rate": 0.001,
   "slippage_rate": 0.0005,
-  "cash": 0.0,
-  "units": 0.19129029967874112,
-  "open_trade": {
-    "entry_time": "2026-12-27T14:28:02+00:00",
-    "entry_price": 49796.886,
-    "units": 0.19129029967874112,
-    "cash_in": 9535.186907254116,
-    "fee": 9.525661246008108
-  },
+  "cash": 9236.774516756772,
+  "units": 0.0,
+  "open_trade": null,
   "benchmark_units": 0.16680645108443812,
-  "last_candle": "2026-12-28T05:00:00+00:00",
-  "fees_paid": 163.1743097063784,
-  "slippage_paid": 81.58471604293739,
+  "last_candle": "2026-12-28T15:00:00+00:00",
+  "fees_paid": 172.42033024367248,
+  "slippage_paid": 86.21003897304868,
   "trades": [
     {
       "entry_time": "2026-11-27T21:41:58+00:00",
@@ -99,6 +93,16 @@
       "exit_time": "2026-12-26T16:16:52+00:00",
       "exit_price": 49292.5414,
       "cash_out": 9535.186907254116
+    },
+    {
+      "entry_time": "2026-12-27T14:28:02+00:00",
+      "entry_price": 49796.886,
+      "units": 0.19129029967874112,
+      "cash_in": 9535.186907254116,
+      "fee": 18.77168178330217,
+      "exit_time": "2026-12-28T16:24:47+00:00",
+      "exit_price": 48335.0204,
+      "cash_out": 9236.774516756772
     }
   ],
   "equity": [
@@ -703,6 +707,13 @@
       "equity": 9262.601503954098,
       "buy_hold": 8077.051932475337,
       "position": 1
+    },
+    {
+      "candle": "2026-12-28T15:00:00+00:00",
+      "price": 48359.2,
+      "equity": 9236.774516756772,
+      "buy_hold": 8066.626529282559,
+      "position": 0
     }
   ],
   "decisions": [
@@ -1579,6 +1590,16 @@
       "missed_candles": 6,
       "signal": 1,
       "price": 48421.7
+    },
+    {
+      "run_at": "2026-12-28T16:24:47+00:00",
+      "candle": "2026-12-28T15:00:00+00:00",
+      "action": "SELL",
+      "reason": "2026-12-28 15:00 candle: SMA20 48,668.84 is not above SMA50 49,214.18 -> wants CASH; sold at 48,335.02 (incl. slippage), fee 9.25 (missed 9 candles since last run)",
+      "exchange": "kraken",
+      "missed_candles": 9,
+      "signal": 0,
+      "price": 48359.2
     }
   ]
 }
